@@ -1,26 +1,29 @@
 
 import type { TarjetaMesaProps } from "./tipos/TarjetaMesaProps";
 import {
+  TAMANO_FOTO_MESA,
+  AJUSTE_FOTO_MESA,
   TEXTO_ALT_FOTO_MESA,
   TEXTO_BOTON_UNIRSE,
   TEXTO_BOTON_ENTRAR_CHAT,
+  TEXTO_BOTON_EDITAR_MESA,
   TEXTO_BOTON_BORRAR_MESA,
   TEXTO_BOTON_BORRANDO,
   TEXTO_BOTON_SALIR_MESA,
   TEXTO_BOTON_SALIENDO,
-  TAMANO_FOTO_MESA,
-  AJUSTE_FOTO_MESA,
 } from "./constantes";
-
 
 export default function TarjetaMesa({
   mesa,
   esDelDm,
   estaUnido,
   puedeUnirse,
+  puedeEditar,
+  puedeBorrar,
   estaProcesando,
   alAbrirChat,
   alUnirse,
+  alEditar,
   alBorrar,
   alSalir,
 }: TarjetaMesaProps) {
@@ -28,14 +31,14 @@ export default function TarjetaMesa({
     <li>
       {mesa.foto_url !== null && (
         <img
-    src={mesa.foto_url}
-    alt={TEXTO_ALT_FOTO_MESA}
-    style={{
-      width: TAMANO_FOTO_MESA,
-      height: TAMANO_FOTO_MESA,
-      objectFit: AJUSTE_FOTO_MESA,
-    }}
-  />
+          src={mesa.foto_url}
+          alt={TEXTO_ALT_FOTO_MESA}
+          style={{
+            width: TAMANO_FOTO_MESA,
+            height: TAMANO_FOTO_MESA,
+            objectFit: AJUSTE_FOTO_MESA,
+          }}
+        />
       )}
 
       <h3>
@@ -60,7 +63,13 @@ export default function TarjetaMesa({
         </button>
       )}
 
-      {esDelDm && (
+      {puedeEditar && (
+        <button disabled={estaProcesando} onClick={alEditar}>
+          {TEXTO_BOTON_EDITAR_MESA}
+        </button>
+      )}
+
+      {puedeBorrar && (
         <button disabled={estaProcesando} onClick={alBorrar}>
           {estaProcesando ? TEXTO_BOTON_BORRANDO : TEXTO_BOTON_BORRAR_MESA}
         </button>

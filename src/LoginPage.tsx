@@ -1,6 +1,7 @@
 
-import { useState, type SubmitEvent } from "react";
+import { useState, type SyntheticEvent } from "react";
 import { supabase } from "./supabaseClient";
+import type { LoginPageProps } from "./tipos/LoginPageProps";
 import {
   FUNCION_EMAIL_DE_USUARIO,
   ERROR_CREDENCIALES_SUPABASE,
@@ -10,16 +11,18 @@ import {
   MENSAJE_USUARIO_VACIO,
   TEXTO_BOTON_INGRESAR,
   TEXTO_BOTON_INGRESANDO,
+  TEXTO_OLVIDE_CONTRASENA,
+  TEXTO_OLVIDE_ID,
   COLOR_ERROR,
 } from "./constantes";
 
-export default function LoginPage() {
+export default function LoginPage({ alCambiarVista }: LoginPageProps) {
   const [usuarioIngresado, setUsuarioIngresado] = useState("");
   const [passwordUsuario, setPasswordUsuario] = useState("");
   const [mensajeError, setMensajeError] = useState<string | null>(null);
   const [ingresando, setIngresando] = useState(false);
 
-  async function handleSubmit(evento: SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(evento: SyntheticEvent<HTMLFormElement>) {
     evento.preventDefault();
     setMensajeError(null);
 
@@ -31,7 +34,6 @@ export default function LoginPage() {
 
     setIngresando(true);
 
-    // Busca el email asociado al ID. Si no existe, responde lo mismo que una contraseña mal.
     const { data: emailEncontrado, error: errorBusqueda } = await supabase.rpc(
       FUNCION_EMAIL_DE_USUARIO,
       { usuario_buscado: usuarioLimpio }
@@ -59,7 +61,6 @@ export default function LoginPage() {
         setMensajeError(errorLogin.message);
       }
     }
-    // Si el login sale bien, App se entera solo por onAuthStateChange.
   }
 
   return (
@@ -89,6 +90,13 @@ export default function LoginPage() {
 
       <button type="submit" disabled={ingresando}>
         {ingresando ? TEXTO_BOTON_INGRESANDO : TEXTO_BOTON_INGRESAR}
+      </button>
+
+      <button type="button" onClick={() => alCambiarVista("recuperarPassword")}>
+        {TEXTO_OLVIDE_CONTRASENA}
+      </button>
+      <button type="button" onClick={() => alCambiarVista("recuperarId")}>
+        {TEXTO_OLVIDE_ID}
       </button>
     </form>
   );

@@ -114,3 +114,40 @@ export const TEXTO_ALT_FOTO_MESA = "Foto de la mesa";
 // Foto de la mesa en la lista
 export const TAMANO_FOTO_MESA = "5cm";
 export const AJUSTE_FOTO_MESA = "cover" as const;
+
+// Roles y tablas
+export const ROL_ADMIN = "Admin" as const;
+export const TABLA_PERFILES = "perfiles";
+
+// Tiempo para convertir fechas
+export const MILISEGUNDOS_POR_MINUTO = 60 * 1000;
+export const LARGO_FECHA_INPUT = 16;
+
+// Recuperar ID y contraseña
+export const FUNCION_RECUPERAR_ID = "recuperar-id";
+export const EVENTO_RECUPERAR_CONTRASENA = "PASSWORD_RECOVERY";
+export const TEXTO_OLVIDE_CONTRASENA = "Olvidé mi contraseña";
+export const TEXTO_OLVIDE_ID = "Olvidé mi ID";
+export const TEXTO_TITULO_RECUPERAR_ID = "Recuperar ID";
+export const TEXTO_TITULO_RECUPERAR_CONTRASENA = "Recuperar contraseña";
+export const TEXTO_AYUDA_RECUPERAR_ID = "Poné el mail con el que te registraste y te mandamos tu ID.";
+export const TEXTO_AYUDA_RECUPERAR_CONTRASENA = "Poné tu mail y te mandamos un link para crear una contraseña nueva.";
+export const TEXTO_BOTON_ENVIAR = "Enviar";
+export const TEXTO_BOTON_ENVIANDO = "Enviando...";
+export const TEXTO_VOLVER_A_INGRESAR = "Volver a ingresar";
+export const TEXTO_TITULO_NUEVA_CONTRASENA = "Elegí una contraseña nueva";
+export const TEXTO_BOTON_GUARDAR_CONTRASENA = "Guardar contraseña";
+export const MENSAJE_FALTA_MAIL = "Escribí tu mail para seguir.";
+export const MENSAJE_REVISA_MAIL = "Si el mail está registrado, te llegó tu ID. Revisá también la carpeta de spam.";
+export const MENSAJE_LINK_CONTRASENA = "Te mandamos un link para cambiar tu contraseña. Revisá tu casilla.";
+export const MENSAJE_ERROR_RECUPERAR = "No pudimos procesar el pedido. Probá de nuevo en un rato.";
+export const MENSAJE_CONTRASENA_CAMBIADA = "Listo, la contraseña quedó guardada.";
+
+// Edición de mesas
+export const TEXTO_BOTON_EDITAR_MESA = "Editar";
+export const TEXTO_BOTON_GUARDAR_CAMBIOS = "Guardar cambios";
+export const TEXTO_BOTON_CANCELAR = "Cancelar";
+export const TEXTO_BOTON_GUARDANDO = "Guardando...";
+export const TEXTO_FOTO_NUEVA = "Cambiar foto (opcional)";
+export const MENSAJE_MESA_NO_ACTUALIZADA = "No pudimos guardar los cambios. Probá de nuevo.";
+export const TEXTO_TITULO_TODAS_LAS_MESAS = "Todas las mesas";

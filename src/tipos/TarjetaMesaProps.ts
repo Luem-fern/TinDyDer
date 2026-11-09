@@ -6,9 +6,12 @@ export interface TarjetaMesaProps {
   esDelDm: boolean;
   estaUnido: boolean;
   puedeUnirse: boolean;
+  puedeEditar: boolean;
+  puedeBorrar: boolean;
   estaProcesando: boolean;
   alAbrirChat: () => void;
   alUnirse: () => void;
+  alEditar: () => void;
   alBorrar: () => void;
   alSalir: () => void;
 }

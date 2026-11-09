@@ -1,13 +1,18 @@
 
-import type { ListaMesasPageProps } from "./tipos/ListaMesasPageProps";
 import { useEffect, useState } from "react";
 import { supabase } from "./supabaseClient";
+import TarjetaMesa from "./TarjetaMesa";
+import FormularioMesa from "./FormularioMesa";
+import { subirFotoMesa } from "./mesas/fotoMesa";
+import { aFormatoInputFecha } from "./mesas/fechas";
 import type { Mesa } from "./tipos/Mesa";
 import type { MesaJugador } from "./tipos/MesaJugador";
-import TarjetaMesa from "./TarjetaMesa";
+import type { DatosMesa } from "./tipos/DatosMesa";
+import type { ListaMesasPageProps } from "./tipos/ListaMesasPageProps";
 import {
   ROL_DM,
   ROL_JUGADOR,
+  ROL_ADMIN,
   TABLA_MESAS,
   TABLA_MESA_JUGADORES,
   FUNCION_UNIRSE_MESA,
@@ -18,15 +23,29 @@ import {
   MENSAJE_CONFIRMAR_SALIR_MESA,
   MENSAJE_MESA_NO_BORRADA,
   MENSAJE_SALIDA_NO_REGISTRADA,
+  MENSAJE_FOTO_NO_SUBIDA,
+  MENSAJE_MESA_NO_ACTUALIZADA,
+  TEXTO_BOTON_GUARDAR_CAMBIOS,
   TEXTO_TITULO_MIS_MESAS,
   TEXTO_TITULO_OTRAS_MESAS,
   TEXTO_TITULO_MESAS_DISPONIBLES,
+  TEXTO_TITULO_TODAS_LAS_MESAS,
   TEXTO_SIN_MESAS_PROPIAS,
   TEXTO_SIN_OTRAS_MESAS,
   COLOR_ERROR,
 } from "./constantes";
 
-
+// Convierte una mesa guardada en los valores que usa el formulario.
+function datosDesdeMesa(mesa: Mesa): DatosMesa {
+  return {
+    tipoJuego: mesa.tipo_juego,
+    descripcion: mesa.descripcion,
+    cupoJugadores: mesa.max_jugadores,
+    lugar: mesa.lugar,
+    fechaHora: aFormatoInputFecha(mesa.fecha_hora),
+    modalidad: mesa.modalidad,
+  };
+}
 
 export default function ListaMesasPage({
   idUsuario,
@@ -39,6 +58,7 @@ export default function ListaMesasPage({
   const [cargandoMesas, setCargandoMesas] = useState(true);
   const [mensajeError, setMensajeError] = useState<string | null>(null);
   const [procesandoMesa, setProcesandoMesa] = useState<string | null>(null);
+  const [mesaEditando, setMesaEditando] = useState<Mesa | null>(null);
   const [marcaCambios, setMarcaCambios] = useState(() => new Date().toISOString());
 
   useEffect(() => {
@@ -136,19 +156,73 @@ export default function ListaMesasPage({
     setMarcaCambios(new Date().toISOString());
   }
 
+  async function guardarEdicion(
+    mesaOriginal: Mesa,
+    datos: DatosMesa,
+    fotoNueva: File | null
+  ): Promise<string | null> {
+    let urlFoto = mesaOriginal.foto_url;
+
+    if (fotoNueva !== null) {
+      const urlSubida = await subirFotoMesa(idUsuario, fotoNueva);
+      if (urlSubida === null) return MENSAJE_FOTO_NO_SUBIDA;
+      urlFoto = urlSubida;
+    }
+
+    const { data: mesaActualizada, error: errorActualizacion } = await supabase
+      .from(TABLA_MESAS)
+      .update({
+        tipo_juego: datos.tipoJuego,
+        descripcion: datos.descripcion,
+        max_jugadores: datos.cupoJugadores,
+        lugar: datos.lugar,
+        fecha_hora: new Date(datos.fechaHora).toISOString(),
+        modalidad: datos.modalidad,
+        foto_url: urlFoto,
+      })
+      .eq("id", mesaOriginal.id)
+      .select();
+
+    if (errorActualizacion) return errorActualizacion.message;
+    if (!mesaActualizada || mesaActualizada.length === SIN_ELEMENTOS) {
+      return MENSAJE_MESA_NO_ACTUALIZADA;
+    }
+
+    setMesaEditando(null);
+    setMarcaCambios(new Date().toISOString());
+    return null;
+  }
+
   function renderizarTarjeta(mesa: Mesa) {
+    if (mesaEditando !== null && mesaEditando.id === mesa.id) {
+      return (
+        <li key={mesa.id}>
+          <FormularioMesa
+            valoresIniciales={datosDesdeMesa(mesa)}
+            textoBoton={TEXTO_BOTON_GUARDAR_CAMBIOS}
+            alEnviar={(datos, fotoNueva) => guardarEdicion(mesa, datos, fotoNueva)}
+            alCancelar={() => setMesaEditando(null)}
+          />
+        </li>
+      );
+    }
+
     const estaUnido = idsMesasUnidas.includes(mesa.id);
+    const esDelDm = mesa.dm_id === idUsuario;
 
     return (
       <TarjetaMesa
         key={mesa.id}
         mesa={mesa}
-        esDelDm={mesa.dm_id === idUsuario}
+        esDelDm={esDelDm}
         estaUnido={estaUnido}
         puedeUnirse={rolUsuario === ROL_JUGADOR && !estaUnido}
+        puedeEditar={esDelDm}
+        puedeBorrar={esDelDm || rolUsuario === ROL_ADMIN}
         estaProcesando={procesandoMesa === mesa.id}
         alAbrirChat={() => alAbrirChat(mesa.id)}
         alUnirse={() => unirseAMesa(mesa.id)}
+        alEditar={() => setMesaEditando(mesa)}
         alBorrar={() => borrarMesa(mesa.id)}
         alSalir={() => salirDeMesa(mesa.id)}
       />
@@ -178,6 +252,15 @@ export default function ListaMesasPage({
         ) : (
           <ul>{mesasAjenas.map(renderizarTarjeta)}</ul>
         )}
+      </section>
+    );
+  }
+
+  if (rolUsuario === ROL_ADMIN) {
+    return (
+      <section>
+        <h2>{TEXTO_TITULO_TODAS_LAS_MESAS}</h2>
+        <ul>{mesas.map(renderizarTarjeta)}</ul>
       </section>
     );
   }
