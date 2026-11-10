@@ -132,7 +132,6 @@ export const TEXTO_TITULO_RECUPERAR_ID = "Recuperar ID";
 export const TEXTO_TITULO_RECUPERAR_CONTRASENA = "Recuperar contraseña";
 export const TEXTO_AYUDA_RECUPERAR_ID = "Poné el mail con el que te registraste y te mandamos tu ID.";
 export const TEXTO_AYUDA_RECUPERAR_CONTRASENA = "Poné tu mail y te mandamos un link para crear una contraseña nueva.";
-export const TEXTO_BOTON_ENVIAR = "Enviar";
 export const TEXTO_BOTON_ENVIANDO = "Enviando...";
 export const TEXTO_VOLVER_A_INGRESAR = "Volver a ingresar";
 export const TEXTO_TITULO_NUEVA_CONTRASENA = "Elegí una contraseña nueva";
