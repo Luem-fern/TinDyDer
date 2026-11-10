@@ -1,10 +1,18 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import App from "./App";
+import { ProveedorSesion } from "./context/ProveedorSesion";
+import "./styles.css";
 
-createRoot(document.getElementById('root')!).render(
+const elementoRaiz = document.getElementById("root") as HTMLElement;
+
+createRoot(elementoRaiz).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
-)
+    <BrowserRouter>
+      <ProveedorSesion>
+        <App />
+      </ProveedorSesion>
+    </BrowserRouter>
+  </StrictMode>
+);

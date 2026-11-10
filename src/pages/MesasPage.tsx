@@ -1,0 +1,95 @@
+import { useCallback, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { MesaCard } from "../components/MesaCard";
+import { useSesion } from "../context/ProveedorSesion";
+import { borrarMesa, listarMesas } from "../services/mesaService";
+import type { Mesa } from "../types/Mesa";
+
+export function MesasPage() {
+  const { usuario, salir } = useSesion();
+  const navegar = useNavigate();
+  const [mesas, setMesas] = useState<Mesa[]>([]);
+  const [cargandoMesas, setCargandoMesas] = useState(true);
+  const [mensajeError, setMensajeError] = useState<string | null>(null);
+
+  const recargarMesas = useCallback(async () => {
+    setCargandoMesas(true);
+    setMesas(await listarMesas());
+    setCargandoMesas(false);
+  }, []);
+
+  useEffect(() => {
+    recargarMesas();
+  }, [recargarMesas]);
+
+  if (!usuario) return null;
+
+  const esDM = usuario.rol === "DM";
+  const mesasPropias = mesas.filter((mesa) => mesa.idDuenio === usuario.id);
+  const mesasDeOtrosDM = mesas.filter((mesa) => mesa.idDuenio !== usuario.id);
+
+  async function manejarBorrado(mesa: Mesa) {
+    const confirmado = window.confirm(`¿Borrar la mesa de ${mesa.tipoJuego}? No se puede deshacer.`);
+    if (!confirmado) return;
+    try {
+      await borrarMesa(mesa.id, usuario!);
+      await recargarMesas();
+    } catch (errorBorrado) {
+      setMensajeError(errorBorrado instanceof Error ? errorBorrado.message : "No se pudo borrar la mesa.");
+    }
+  }
+
+  function renderizarLista(listaMesas: Mesa[], vacio: string) {
+    if (listaMesas.length === 0) {
+      return <p className="vacio">{vacio}</p>;
+    }
+    return listaMesas.map((mesa) => (
+      <MesaCard
+        key={mesa.id}
+        mesa={mesa}
+        esPropia={esDM && mesa.idDuenio === usuario!.id}
+        onEditar={() => navegar(`/mesas/${mesa.id}/editar`)}
+        onBorrar={() => manejarBorrado(mesa)}
+      />
+    ));
+  }
+
+  return (
+    <section className="pantalla">
+      <header className="cabecera">
+        <div>
+          <p className="saludo">Hola, {usuario.nombre}</p>
+          <h1 className="titulo-principal">Mesas</h1>
+        </div>
+        <button type="button" className="boton boton--ghost" onClick={salir}>
+          Salir
+        </button>
+      </header>
+
+      {esDM && (
+        <Link to="/mesas/nueva" className="boton boton--principal boton--ancho">
+          Crear mesa
+        </Link>
+      )}
+
+      {mensajeError && (
+        <p className="mensaje-error" role="alert">
+          {mensajeError}
+        </p>
+      )}
+
+      {cargandoMesas ? (
+        <p className="vacio">Buscando mesas…</p>
+      ) : esDM ? (
+        <>
+          <h2 className="subtitulo">Mis mesas</h2>
+          {renderizarLista(mesasPropias, "Todavía no creaste ninguna mesa. Creá la primera arriba.")}
+          <h2 className="subtitulo">Mesas de otros DM</h2>
+          {renderizarLista(mesasDeOtrosDM, "Por ahora no hay mesas de otros DM.")}
+        </>
+      ) : (
+        renderizarLista(mesas, "No hay mesas disponibles por ahora. Volvé más tarde.")
+      )}
+    </section>
+  );
+}

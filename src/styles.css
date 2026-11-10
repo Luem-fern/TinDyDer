@@ -1,0 +1,264 @@
+:root {
+  --tinta: #1d2433;
+  --pergamino: #efe6d2;
+  --papel: #f8f3e7;
+  --bronce: #a8844a;
+  --granate: #7a2e2a;
+  --musgo: #3f4d3c;
+  --texto: #1d2433;
+  --texto-suave: #5b5f6b;
+  --borde: #d8cbb0;
+
+  --fuente-titulo: "Alegreya", Georgia, serif;
+  --fuente-cuerpo: "Alegreya Sans", system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--pergamino);
+  color: var(--texto);
+  font-family: var(--fuente-cuerpo);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.contenedor-app {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+  min-height: 100vh;
+}
+
+.pantalla {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pantalla--centrada {
+  padding-top: 3rem;
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  border-bottom: 2px solid var(--bronce);
+  padding-bottom: 0.75rem;
+}
+
+.titulo-principal {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--tinta);
+}
+
+.subtitulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 500;
+  font-size: 1.35rem;
+  margin: 1.25rem 0 0.25rem;
+  color: var(--granate);
+}
+
+.saludo,
+.bajada,
+.pie-pantalla,
+.vacio {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.pie-pantalla {
+  text-align: center;
+}
+
+.pie-pantalla a,
+.volver {
+  color: var(--granate);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.volver {
+  align-self: flex-start;
+}
+
+/* Formularios */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.campo > span,
+.campo legend {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tinta);
+  padding: 0;
+}
+
+.campo--fila {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.campo--fila label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: var(--texto);
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 0.35rem;
+  padding: 0.6rem 0.75rem;
+  width: 100%;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--bronce);
+  outline-offset: 2px;
+}
+
+.mensaje-error {
+  color: var(--granate);
+  background: #f3dcd6;
+  border-left: 4px solid var(--granate);
+  padding: 0.6rem 0.8rem;
+  margin: 0;
+  border-radius: 0.25rem;
+}
+
+/* Botones */
+
+.boton {
+  font: inherit;
+  font-weight: 700;
+  border-radius: 0.35rem;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.boton--principal {
+  background: var(--granate);
+  color: var(--papel);
+}
+
+.boton--secundario {
+  background: transparent;
+  color: var(--tinta);
+  border-color: var(--tinta);
+}
+
+.boton--peligro {
+  background: transparent;
+  color: var(--granate);
+  border-color: var(--granate);
+}
+
+.boton--ghost {
+  background: transparent;
+  color: var(--texto-suave);
+  padding: 0.4rem 0.6rem;
+}
+
+.boton--ancho {
+  width: 100%;
+}
+
+/* Tarjetas de mesa */
+
+.tarjeta-mesa {
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--musgo);
+  border-radius: 0.35rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta-mesa__foto {
+  width: 100%;
+  max-height: 12rem;
+  object-fit: cover;
+  display: block;
+}
+
+.tarjeta-mesa__cuerpo {
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tarjeta-mesa__titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.tarjeta-mesa__meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.tarjeta-mesa__descripcion {
+  margin: 0.25rem 0 0;
+}
+
+.tarjeta-mesa__acciones {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
