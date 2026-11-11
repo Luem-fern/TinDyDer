@@ -1,12 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useSesion } from "../context/ProveedorSesion";
+import { EnlacesRecuperacion } from "../components/EnlacesRecuperacion";
 import { RUTA_MESAS } from "../constants/reglas";
 
 export function LoginPage() {
   const { entrar } = useSesion();
   const navegar = useNavigate();
-  const [idUsuario, setIdUsuario] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [mensajeError, setMensajeError] = useState<string | null>(null);
   const [cargando, setCargando] = useState(false);
@@ -16,7 +17,7 @@ export function LoginPage() {
     setCargando(true);
     setMensajeError(null);
     try {
-      await entrar({ idUsuario: idUsuario.trim(), password });
+      await entrar({ email: email.trim(), password });
       navegar(RUTA_MESAS);
     } catch (errorLogin) {
       setMensajeError(errorLogin instanceof Error ? errorLogin.message : "No se pudo iniciar sesión.");
@@ -28,15 +29,16 @@ export function LoginPage() {
   return (
     <section className="pantalla pantalla--centrada">
       <h1 className="titulo-principal">Mesa de rol</h1>
-      <p className="bajada">Entrá con tu ID de usuario para ver las mesas.</p>
+      <p className="bajada">Entrá con tu email para ver las mesas.</p>
 
       <form className="formulario" onSubmit={manejarEnvio}>
         <label className="campo">
-          <span>ID de usuario</span>
+          <span>Email</span>
           <input
-            autoComplete="username"
-            value={idUsuario}
-            onChange={(evento) => setIdUsuario(evento.target.value)}
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(evento) => setEmail(evento.target.value)}
           />
         </label>
         <label className="campo">
@@ -50,9 +52,10 @@ export function LoginPage() {
         </label>
 
         {mensajeError && (
-          <p className="mensaje-error" role="alert">
-            {mensajeError}
-          </p>
+          <>
+            <p className="mensaje-error" role="alert">{mensajeError}</p>
+            <EnlacesRecuperacion />
+          </>
         )}
 
         <button type="submit" className="boton boton--principal" disabled={cargando}>

@@ -142,6 +142,7 @@ export const MENSAJE_LINK_CONTRASENA = "Te mandamos un link para cambiar tu cont
 export const MENSAJE_ERROR_RECUPERAR = "No pudimos procesar el pedido. Probá de nuevo en un rato.";
 export const MENSAJE_CONTRASENA_CAMBIADA = "Listo, la contraseña quedó guardada.";
 
+
 // Edición de mesas
 export const TEXTO_BOTON_EDITAR_MESA = "Editar";
 export const TEXTO_BOTON_GUARDAR_CAMBIOS = "Guardar cambios";
@@ -150,3 +151,4 @@ export const TEXTO_BOTON_GUARDANDO = "Guardando...";
 export const TEXTO_FOTO_NUEVA = "Cambiar foto (opcional)";
 export const MENSAJE_MESA_NO_ACTUALIZADA = "No pudimos guardar los cambios. Probá de nuevo.";
 export const TEXTO_TITULO_TODAS_LAS_MESAS = "Todas las mesas";
+

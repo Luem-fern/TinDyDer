@@ -1,4 +1,5 @@
+
 export interface CredencialesLogin {
-  idUsuario: string;
+  email: string;
   password: string;
 }

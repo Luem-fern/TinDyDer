@@ -6,11 +6,17 @@ import { EditarMesaPage } from "./pages/EditarMesaPage";
 import { LoginPage } from "./pages/LoginPage";
 import { MesasPage } from "./pages/MesasPage";
 import { RegistroPage } from "./pages/RegistroPage";
+import { RecuperarContrasenaPage } from "./pages/RecuperarContrasenaPage";
+import { NuevaContrasenaPage } from "./pages/NuevaContrasenaPage";
+import { RecuperarIdPage } from "./pages/RecuperarIdPage";
 
 export default function App() {
   return (
     <main className="contenedor-app">
       <Routes>
+        <Route path="/recuperar/contrasena" element={<RecuperarContrasenaPage />} />
+        <Route path="/nueva-contrasena" element={<NuevaContrasenaPage />} />
+        <Route path="/recuperar/id" element={<RecuperarIdPage />} />
         <Route path={RUTA_LOGIN} element={<LoginPage />} />
         <Route path="/registro" element={<RegistroPage />} />
         <Route
