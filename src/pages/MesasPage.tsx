@@ -80,6 +80,9 @@ export function MesasPage() {
         </div>
         <button type="button" className="boton boton--ghost" onClick={salir}>
           Salir
+            <Link to="/favoritos" className="boton boton--secundario">
+            Mis favoritos
+          </Link>
         </button>
       </header>
 
