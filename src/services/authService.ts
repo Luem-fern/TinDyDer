@@ -5,10 +5,13 @@ import type { DatosRegistro } from "../types/DatosRegistro";
 import type { Rol } from "../types/Rol";
 import type { Usuario } from "../types/Usuario";
 
+// Todos los usuarios nuevos arrancan como Jugador. El cambio a DM se hace después.
+const ROL_INICIAL: Rol = "Jugador";
+
 export async function obtenerPerfil(idAuth: string, email: string): Promise<Usuario> {
   const { data, error } = await supabase
     .from("perfiles")
-    .select("id, usuario, nombre, rol")
+    .select("id, nombre, rol")
     .eq("id", idAuth)
     .single();
 
@@ -18,7 +21,6 @@ export async function obtenerPerfil(idAuth: string, email: string): Promise<Usua
 
   return {
     id: data.id,
-    idUsuario: data.usuario,
     nombre: data.nombre,
     email,
     rol: data.rol as Rol,
@@ -45,7 +47,7 @@ function traducirErrorRegistro(mensajeOriginal: string): string {
   if (mensajeOriginal.includes("Password")) {
     return `La contraseña necesita al menos ${LARGO_MINIMO_PASSWORD} caracteres.`;
   }
-  return "No se pudo crear la cuenta. Revisá que el ID no esté en uso.";
+  return "No se pudo crear la cuenta. Intentá de nuevo.";
 }
 
 export async function registrarUsuario(datos: DatosRegistro): Promise<Usuario> {
@@ -54,9 +56,7 @@ export async function registrarUsuario(datos: DatosRegistro): Promise<Usuario> {
     password: datos.password,
     options: {
       data: {
-        idUsuario: datos.idUsuario.trim(),
         nombre: datos.nombre.trim(),
-        rol: datos.rol,
       },
     },
   });
@@ -67,8 +67,18 @@ export async function registrarUsuario(datos: DatosRegistro): Promise<Usuario> {
   if (!data.user) {
     throw new Error("No se pudo crear la cuenta.");
   }
+  // Si Supabase pide confirmar el email, todavía no hay sesión.
+  if (!data.session) {
+    throw new Error("Te enviamos un mail para confirmar tu cuenta.");
+  }
 
-  return obtenerPerfil(data.user.id, data.user.email ?? "");
+  // Usamos los datos que ya tenemos, sin consultar perfiles.
+  return {
+    id: data.user.id,
+    nombre: datos.nombre.trim(),
+    email: data.user.email ?? "",
+    rol: ROL_INICIAL,
+  };
 }
 
 export async function cerrarSesion(): Promise<void> {

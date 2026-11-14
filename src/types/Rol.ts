@@ -1,1 +1,1 @@
-export type Rol = "DM" | "JUGADOR";
+export type Rol = "DM" | "Jugador";

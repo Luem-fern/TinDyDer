@@ -9,11 +9,16 @@ import { RegistroPage } from "./pages/RegistroPage";
 import { RecuperarContrasenaPage } from "./pages/RecuperarContrasenaPage";
 import { NuevaContrasenaPage } from "./pages/NuevaContrasenaPage";
 import { RecuperarIdPage } from "./pages/RecuperarIdPage";
+import { MesaDetallePage } from "./pages/MesaDetallePage";
 
 export default function App() {
   return (
     <main className="contenedor-app">
       <Routes>
+        <Route path="/mesas/:idMesa" element={<RutaProtegida> <MesaDetallePage />
+         </RutaProtegida>
+          }
+        />
         <Route path="/recuperar/contrasena" element={<RecuperarContrasenaPage />} />
         <Route path="/nueva-contrasena" element={<NuevaContrasenaPage />} />
         <Route path="/recuperar/id" element={<RecuperarIdPage />} />

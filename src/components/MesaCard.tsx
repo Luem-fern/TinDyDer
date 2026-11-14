@@ -1,4 +1,5 @@
 import type { Mesa } from "../types/Mesa";
+import { Link } from "react-router-dom";
 
 interface PropsMesaCard {
   mesa: Mesa;
@@ -35,6 +36,10 @@ export function MesaCard({ mesa, esPropia, onEditar, onBorrar }: PropsMesaCard) 
           {formatearFechaHora(mesa.fechaHora)} · {mesa.lugar}
         </p>
         {mesa.descripcion && <p className="tarjeta-mesa__descripcion">{mesa.descripcion}</p>}
+
+        <Link to={`/mesas/${mesa.id}`} className="boton boton--principal">
+          Ver mesa
+        </Link>
 
         {esPropia && (
           <div className="tarjeta-mesa__acciones">
