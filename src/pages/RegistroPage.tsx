@@ -1,85 +1,94 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useSesion } from "../context/ProveedorSesion";
-import { RUTA_MESAS } from "../constants/reglas";
-import type { Rol } from "../types/Rol";
+import { supabase } from "../supabaseClient";
+import { RUTA_LOGIN, RUTA_MESAS } from "../constants/reglas";
 
-const CAMPOS_VACIOS = { email: "", idUsuario: "", nombre: "", password: "" };
+const MENSAJE_CONFIRMAR_EMAIL = "Te enviamos un mail para confirmar tu cuenta.";
 
 export function RegistroPage() {
-  const { registrarse } = useSesion();
   const navegar = useNavigate();
-  const [campos, setCampos] = useState(CAMPOS_VACIOS);
-  const [rol, setRol] = useState<Rol>("JUGADOR");
-  const [mensajeError, setMensajeError] = useState<string | null>(null);
+  const [email, setEmail] = useState("");
+  const [nombre, setNombre] = useState("");
+  const [contrasena, setContrasena] = useState("");
+  const [error, setError] = useState("");
+  const [mensaje, setMensaje] = useState("");
   const [cargando, setCargando] = useState(false);
 
-  function actualizarCampo(nombreCampo: keyof typeof CAMPOS_VACIOS, valor: string) {
-    setCampos((camposAnteriores) => ({ ...camposAnteriores, [nombreCampo]: valor }));
-  }
-
-  async function manejarEnvio(evento: FormEvent<HTMLFormElement>) {
+  async function manejarRegistro(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
+    setError("");
+    setMensaje("");
     setCargando(true);
-    setMensajeError(null);
-    try {
-      await registrarse({ ...campos, idUsuario: campos.idUsuario.trim(), rol });
+
+    const { data, error: errorRegistro } = await supabase.auth.signUp({
+      email: email.trim(),
+      password: contrasena,
+      options: {
+        data: { nombre: nombre.trim() },
+      },
+    });
+
+    setCargando(false);
+
+    if (errorRegistro) {
+      setError(`No pudimos crear la cuenta: ${errorRegistro.message}`);
+      return;
+    }
+
+    // Si Supabase pide confirmar el email, todavía no hay sesión.
+    if (data.session) {
       navegar(RUTA_MESAS);
-    } catch (errorRegistro) {
-      setMensajeError(errorRegistro instanceof Error ? errorRegistro.message : "No se pudo crear la cuenta.");
-    } finally {
-      setCargando(false);
+    } else {
+      setMensaje(MENSAJE_CONFIRMAR_EMAIL);
     }
   }
 
   return (
-    <section className="pantalla pantalla--centrada">
-      <h1 className="titulo-principal">Crear cuenta</h1>
+    <div>
+      <h1>Crear cuenta</h1>
 
-      <form className="formulario" onSubmit={manejarEnvio}>
-        <fieldset className="campo campo--fila">
-          <legend>Vas a usar la app como</legend>
-          <label>
-            <input type="radio" name="rol" checked={rol === "JUGADOR"} onChange={() => setRol("JUGADOR")} />
-            Jugador
-          </label>
-          <label>
-            <input type="radio" name="rol" checked={rol === "DM"} onChange={() => setRol("DM")} />
-            Director de juego (DM)
-          </label>
-        </fieldset>
-
+      <form className="formulario" onSubmit={manejarRegistro}>
         <label className="campo">
           <span>Email</span>
-          <input type="email" autoComplete="email" value={campos.email} onChange={(evento) => actualizarCampo("email", evento.target.value)} />
+          <input
+            type="email"
+            value={email}
+            onChange={(evento) => setEmail(evento.target.value)}
+            required
+          />
         </label>
-        <label className="campo">
-          <span>ID de usuario</span>
-          <input autoComplete="username" value={campos.idUsuario} onChange={(evento) => actualizarCampo("idUsuario", evento.target.value)} />
-        </label>
+
         <label className="campo">
           <span>Nombre</span>
-          <input autoComplete="name" value={campos.nombre} onChange={(evento) => actualizarCampo("nombre", evento.target.value)} />
+          <input
+            type="text"
+            value={nombre}
+            onChange={(evento) => setNombre(evento.target.value)}
+            required
+          />
         </label>
+
         <label className="campo">
           <span>Contraseña</span>
-          <input type="password" autoComplete="new-password" value={campos.password} onChange={(evento) => actualizarCampo("password", evento.target.value)} />
+          <input
+            type="password"
+            value={contrasena}
+            onChange={(evento) => setContrasena(evento.target.value)}
+            required
+          />
         </label>
 
-        {mensajeError && (
-          <p className="mensaje-error" role="alert">
-            {mensajeError}
-          </p>
-        )}
+        {error && <p role="alert">{error}</p>}
+        {mensaje && <p>{mensaje}</p>}
 
         <button type="submit" className="boton boton--principal" disabled={cargando}>
-          {cargando ? "Creando cuenta…" : "Crear cuenta"}
+          {cargando ? "Creando cuenta..." : "Crear cuenta"}
         </button>
       </form>
 
-      <p className="pie-pantalla">
-        ¿Ya tenés cuenta? <Link to="/login">Entrar</Link>
+      <p>
+        ¿Ya tenés cuenta? <Link to={RUTA_LOGIN}>Entrar</Link>
       </p>
-    </section>
+    </div>
   );
 }
