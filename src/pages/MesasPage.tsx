@@ -2,9 +2,13 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { MesaCard } from "../components/MesaCard";
 import { useSesion } from "../context/ProveedorSesion";
+import { convertirseEnDm } from "../services/authService";
 import { borrarMesa, listarMesas } from "../services/mesaService";
 import type { Mesa } from "../types/Mesa";
-import { convertirseEnDm } from "../services/authService";
+
+const ROL_DM = "DM";
+const MENSAJE_CONFIRMAR_DM = "Vas a pasar a ser DM y podrás crear mesas. ¿Querés continuar?";
+const MENSAJE_ERROR_ROL = "No pudimos cambiar tu rol.";
 
 export function MesasPage() {
   const { usuario, salir } = useSesion();
@@ -25,7 +29,7 @@ export function MesasPage() {
 
   if (!usuario) return null;
 
-  const esDM = usuario.rol === "DM";
+  const esDM = usuario.rol === ROL_DM;
   const mesasPropias = mesas.filter((mesa) => mesa.idDuenio === usuario.id);
   const mesasDeOtrosDM = mesas.filter((mesa) => mesa.idDuenio !== usuario.id);
 
@@ -37,6 +41,18 @@ export function MesasPage() {
       await recargarMesas();
     } catch (errorBorrado) {
       setMensajeError(errorBorrado instanceof Error ? errorBorrado.message : "No se pudo borrar la mesa.");
+    }
+  }
+
+  async function manejarConvertirseEnDm() {
+    const confirmado = window.confirm(MENSAJE_CONFIRMAR_DM);
+    if (!confirmado) return;
+
+    try {
+      await convertirseEnDm();
+      window.location.reload();
+    } catch (errorRol) {
+      setMensajeError(errorRol instanceof Error ? errorRol.message : MENSAJE_ERROR_ROL);
     }
   }
 
@@ -54,19 +70,7 @@ export function MesasPage() {
       />
     ));
   }
-  async function manejarConvertirseEnDm() {
-  const confirmado = window.confirm(
-    "Vas a pasar a ser DM y podrás crear mesas. ¿Querés continuar?"
-  );
-  if (!confirmado) return;
 
-  try {
-    await convertirseEnDm();
-    window.location.reload();
-  } catch (errorRol) {
-    setMensajeError(errorRol instanceof Error ? errorRol.message : "No pudimos cambiar tu rol.");
-  }
-}
   return (
     <section className="pantalla">
       <header className="cabecera">
@@ -83,6 +87,16 @@ export function MesasPage() {
         <Link to="/mesas/nueva" className="boton boton--principal boton--ancho">
           Crear mesa
         </Link>
+      )}
+
+      {!esDM && (
+        <button
+          type="button"
+          className="boton boton--secundario boton--ancho"
+          onClick={manejarConvertirseEnDm}
+        >
+          Quiero ser DM
+        </button>
       )}
 
       {mensajeError && (
