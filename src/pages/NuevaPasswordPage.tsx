@@ -1,7 +1,7 @@
 
 import { useState, type SyntheticEvent } from "react";
-import { supabase } from "./supabaseClient";
-import type { NuevaPasswordProps } from "./tipos/NuevaPasswordProps";
+import { supabase } from "../supabaseClient";
+import type { NuevaPasswordProps } from "../tipos/NuevaPasswordProps";
 import {
   LONGITUD_MINIMA_PASSWORD,
   MENSAJE_PASSWORD_CORTA,
@@ -10,7 +10,7 @@ import {
   TEXTO_BOTON_GUARDAR_CONTRASENA,
   TEXTO_BOTON_GUARDANDO,
   COLOR_ERROR,
-} from "./constantes";
+} from "../constantes";
 
 export default function NuevaPasswordPage({ alTerminar }: NuevaPasswordProps) {
   const [nuevaPassword, setNuevaPassword] = useState("");

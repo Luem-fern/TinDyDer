@@ -1,7 +1,7 @@
 
 import { useState, type SyntheticEvent } from "react";
-import { supabase } from "./supabaseClient";
-import type { RecuperarCuentaProps } from "./tipos/RecuperarCuentaProps";
+import { supabase } from "../supabaseClient";
+import type { RecuperarCuentaProps } from "../tipos/RecuperarCuentaProps";
 import {
   FUNCION_RECUPERAR_ID,
   MENSAJE_FALTA_MAIL,
@@ -16,7 +16,7 @@ import {
   TEXTO_BOTON_ENVIANDO,
   TEXTO_VOLVER_A_INGRESAR,
   COLOR_ERROR,
-} from "./constantes";
+} from "../constantes";
 
 export default function RecuperarCuentaPage({ modo, alVolver }: RecuperarCuentaProps) {
   const [emailUsuario, setEmailUsuario] = useState("");
