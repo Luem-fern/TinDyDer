@@ -4,6 +4,7 @@ import { MesaCard } from "../components/MesaCard";
 import { useSesion } from "../context/ProveedorSesion";
 import { borrarMesa, listarMesas } from "../services/mesaService";
 import type { Mesa } from "../types/Mesa";
+import { convertirseEnDm } from "../services/authService";
 
 export function MesasPage() {
   const { usuario, salir } = useSesion();
@@ -53,7 +54,19 @@ export function MesasPage() {
       />
     ));
   }
+  async function manejarConvertirseEnDm() {
+  const confirmado = window.confirm(
+    "Vas a pasar a ser DM y podrás crear mesas. ¿Querés continuar?"
+  );
+  if (!confirmado) return;
 
+  try {
+    await convertirseEnDm();
+    window.location.reload();
+  } catch (errorRol) {
+    setMensajeError(errorRol instanceof Error ? errorRol.message : "No pudimos cambiar tu rol.");
+  }
+}
   return (
     <section className="pantalla">
       <header className="cabecera">

@@ -84,3 +84,11 @@ export async function registrarUsuario(datos: DatosRegistro): Promise<Usuario> {
 export async function cerrarSesion(): Promise<void> {
   await supabase.auth.signOut();
 }
+
+export async function convertirseEnDm(): Promise<void> {
+  const { error } = await supabase.rpc("convertirse_en_dm");
+
+  if (error) {
+    throw new Error("No pudimos cambiar tu rol. Probá de nuevo.");
+  }
+}
