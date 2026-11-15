@@ -23,30 +23,9 @@ export default function App() {
         <Route path="/recuperar/id" element={<RecuperarIdPage />} />
         <Route path={RUTA_LOGIN} element={<LoginPage />} />
         <Route path="/registro" element={<RegistroPage />} />
-        <Route
-          path={RUTA_MESAS}
-          element={
-            <RutaProtegida>
-              <MesasPage />
-            </RutaProtegida>
-          }
-        />
-        <Route
-          path="/mesas/nueva"
-          element={
-            <RutaProtegida>
-              <CrearMesaPage />
-            </RutaProtegida>
-          }
-        />
-        <Route
-          path="/mesas/:idMesa/editar"
-          element={
-            <RutaProtegida>
-              <EditarMesaPage />
-            </RutaProtegida>
-          }
-        />
+        <Route path={RUTA_MESAS} element={<RutaProtegida> <MesasPage /> </RutaProtegida> } />
+        <Route path="/mesas/nueva" element={<RutaProtegida> <CrearMesaPage /> </RutaProtegida> } />
+        <Route path="/mesas/:idMesa/editar" element={<RutaProtegida> <EditarMesaPage /> </RutaProtegida> } />
         <Route path="*" element={<Navigate to={RUTA_LOGIN} replace />} />
       </Routes>
     </main>

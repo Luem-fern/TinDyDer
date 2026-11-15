@@ -1,11 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "../supabaseClient";
-import {
-  cerrarSesion,
-  iniciarSesion,
-  obtenerPerfil,
-  registrarUsuario,
-} from "../services/authService";
+import { cerrarSesion, iniciarSesion, obtenerPerfil, registrarUsuario } from "../services/auth";
 import type { CredencialesLogin } from "../types/CredencialesLogin";
 import type { DatosRegistro } from "../types/DatosRegistro";
 import type { Usuario } from "../types/Usuario";
@@ -24,21 +19,24 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
   const [cargandoSesion, setCargandoSesion] = useState(true);
 
   useEffect(() => {
-    async function recuperarSesion() {
+    // Supabase avisa cada cambio de sesión, incluida la sesión inicial.
+    const { data } = supabase.auth.onAuthStateChange(async (evento, sesion) => {
+      console.log("Evento de sesión:", evento, "¿hay sesión?:", !!sesion);
       try {
-        const { data } = await supabase.auth.getSession();
-        if (data.session?.user) {
-          const perfilRecuperado = await obtenerPerfil(
-            data.session.user.id,
-            data.session.user.email ?? ""
-          );
-          setUsuario(perfilRecuperado);
+        if (sesion?.user) {
+          setUsuario(await obtenerPerfil(sesion.user.id, sesion.user.email ?? ""));
+        } else {
+          setUsuario(null);
         }
+      } catch (error) {
+        console.error("No se pudo cargar el perfil:", error);
+        setUsuario(null);
       } finally {
         setCargandoSesion(false);
       }
-    }
-    recuperarSesion();
+    });
+
+    return () => data.subscription.unsubscribe();
   }, []);
 
   async function entrar(credenciales: CredencialesLogin) {

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ChatMesa } from "../components/ChatMesa";
 import { useSesion } from "../context/ProveedorSesion";
-import { obtenerMesa } from "../services/mesaService";
+import { obtenerMesa } from "../services/mesas";
 import { supabase } from "../supabaseClient";
 import type { Mesa } from "../types/Mesa";
 

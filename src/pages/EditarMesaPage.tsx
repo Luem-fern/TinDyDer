@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { FormularioMesa } from "../components/FormularioMesa";
 import { RUTA_MESAS } from "../constants/reglas";
 import { useSesion } from "../context/ProveedorSesion";
-import { actualizarMesa, obtenerMesa } from "../services/mesaService";
+import { actualizarMesa, obtenerMesa } from "../services/mesas";
 import type { Mesa } from "../types/Mesa";
 import type { NuevaMesa } from "../types/NuevaMesa";
 

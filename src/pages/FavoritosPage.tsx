@@ -2,12 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useSesion } from "../context/ProveedorSesion";
-import {
-  agregarFavorito,
-  listarFavoritos,
-  listarJuegos,
-  quitarFavorito,
-} from "../services/favoritosService";
+import { agregarFavorito, listarFavoritos, listarJuegos, quitarFavorito } from "../services/favoritos";
 
 export function FavoritosPage() {
   const { usuario } = useSesion();

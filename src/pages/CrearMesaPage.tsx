@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { FormularioMesa } from "../components/FormularioMesa";
 import { RUTA_MESAS } from "../constants/reglas";
 import { useSesion } from "../context/ProveedorSesion";
-import { crearMesa } from "../services/mesaService";
+import { crearMesa } from "../services/mesas";
 
 export function CrearMesaPage() {
   const { usuario } = useSesion();

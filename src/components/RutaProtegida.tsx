@@ -5,6 +5,8 @@ import { useSesion } from "../context/ProveedorSesion";
 
 export function RutaProtegida({ children }: { children: ReactNode }) {
   const { usuario } = useSesion();
+  console.log("RutaProtegida:", window.location.pathname, "usuario:", usuario);
+
   if (!usuario) {
     return <Navigate to={RUTA_LOGIN} replace />;
   }

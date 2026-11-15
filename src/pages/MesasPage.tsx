@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { MesaCard } from "../components/MesaCard";
 import { useSesion } from "../context/ProveedorSesion";
-import { convertirseEnDm } from "../services/authService";
-import { borrarMesa, listarMesas } from "../services/mesaService";
+import { convertirseEnDm } from "../services/auth";
+import { borrarMesa, listarMesas } from "../services/mesas";
 import type { Mesa } from "../types/Mesa";
 
 const ROL_DM = "DM";
@@ -78,12 +78,14 @@ export function MesasPage() {
           <p className="saludo">Hola, {usuario.nombre}</p>
           <h1 className="titulo-principal">Mesas</h1>
         </div>
-        <button type="button" className="boton boton--ghost" onClick={salir}>
-          Salir
-            <Link to="/favoritos" className="boton boton--secundario">
+        <div className="cabecera__acciones">
+          <Link to="/favoritos" className="boton boton--secundario">
             Mis favoritos
           </Link>
-        </button>
+          <button type="button" className="boton boton--ghost" onClick={salir}>
+            Salir
+          </button>
+        </div>
       </header>
 
       {esDM && (
