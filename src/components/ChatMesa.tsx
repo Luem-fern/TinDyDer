@@ -1,24 +1,15 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { useSesion } from "../context/ProveedorSesion";
+import { useSesion } from "../context/useSesion";
 import { supabase } from "../supabaseClient";
+import type { FilaMensaje } from "../types/FilaMensaje";
+import type { PropsChatMesa } from "../types/PropsChatMesa";
 
 const TABLA_MENSAJES = "mensajes_mesa";
 const MENSAJE_SIN_CHAT = "Todavía no hay mensajes. Escribí el primero.";
 const MENSAJE_ERROR_CARGA = "No pudimos cargar los mensajes.";
 const MENSAJE_ERROR_ENVIO = "No pudimos enviar el mensaje.";
 
-interface FilaMensaje {
-  id: string;
-  autor_id: string;
-  autor_nombre: string;
-  contenido: string;
-  created_at: string;
-}
-
-interface PropsChatMesa {
-  idMesa: string;
-}
 
 export function ChatMesa({ idMesa }: PropsChatMesa) {
   const { usuario } = useSesion();

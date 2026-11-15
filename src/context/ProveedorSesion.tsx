@@ -1,18 +1,10 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { supabase } from "../supabaseClient";
 import { cerrarSesion, iniciarSesion, obtenerPerfil, registrarUsuario } from "../services/auth";
 import type { CredencialesLogin } from "../types/CredencialesLogin";
 import type { DatosRegistro } from "../types/DatosRegistro";
 import type { Usuario } from "../types/Usuario";
-
-interface ValorSesion {
-  usuario: Usuario | null;
-  entrar: (credenciales: CredencialesLogin) => Promise<void>;
-  registrarse: (datos: DatosRegistro) => Promise<void>;
-  salir: () => Promise<void>;
-}
-
-const ContextoSesion = createContext<ValorSesion | null>(null);
+import { ContextoSesion } from "./ContextoSesion";
 
 export function ProveedorSesion({ children }: { children: ReactNode }) {
   const [usuario, setUsuario] = useState<Usuario | null>(null);
@@ -20,16 +12,14 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Supabase avisa cada cambio de sesión, incluida la sesión inicial.
-    const { data } = supabase.auth.onAuthStateChange(async (evento, sesion) => {
-      console.log("Evento de sesión:", evento, "¿hay sesión?:", !!sesion);
+    const { data } = supabase.auth.onAuthStateChange(async (_evento, sesion) => {
       try {
         if (sesion?.user) {
           setUsuario(await obtenerPerfil(sesion.user.id, sesion.user.email ?? ""));
         } else {
           setUsuario(null);
         }
-      } catch (error) {
-        console.error("No se pudo cargar el perfil:", error);
+      } catch {
         setUsuario(null);
       } finally {
         setCargandoSesion(false);
@@ -59,12 +49,4 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
       {children}
     </ContextoSesion.Provider>
   );
-}
-
-export function useSesion(): ValorSesion {
-  const valorSesion = useContext(ContextoSesion);
-  if (!valorSesion) {
-    throw new Error("useSesion debe usarse dentro de ProveedorSesion.");
-  }
-  return valorSesion;
 }

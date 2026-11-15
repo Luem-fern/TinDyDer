@@ -1,23 +1,7 @@
 import type { Mesa } from "../types/Mesa";
 import { Link } from "react-router-dom";
-
-interface PropsMesaCard {
-  mesa: Mesa;
-  esPropia: boolean;
-  onEditar?: () => void;
-  onBorrar?: () => void;
-}
-
-function formatearFechaHora(fechaHoraIso: string): string {
-  const fechaFormateada = new Date(fechaHoraIso);
-  return fechaFormateada.toLocaleString("es-AR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
+import { formatearFechaHora } from "../utils/formatearFechaHora";
+import type { PropsMesaCard } from "../types/PropsMesaCard";
 
 export function MesaCard({ mesa, esPropia, onEditar, onBorrar }: PropsMesaCard) {
   const modalidad = mesa.esVirtual ? "Virtual" : "Presencial";

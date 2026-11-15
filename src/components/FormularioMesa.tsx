@@ -1,16 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import {
-  LARGO_MAXIMO_DESCRIPCION,
-  MAXIMO_JUGADORES_MAXIMO,
-  MAXIMO_JUGADORES_MINIMO,
-} from "../constants/reglas";
+import { LARGO_MAXIMO_DESCRIPCION, MAXIMO_JUGADORES_MAXIMO, MAXIMO_JUGADORES_MINIMO} from "../constants/reglas";
 import type { NuevaMesa } from "../types/NuevaMesa";
-
-interface PropsFormularioMesa {
-  valorInicial?: NuevaMesa;
-  textoBoton: string;
-  onGuardar: (mesa: NuevaMesa) => Promise<void>;
-}
+import type { PropsFormularioMesa } from "../types/PropsFormularioMesa";
 
 const VALOR_VACIO: NuevaMesa = {
   tipoJuego: "",

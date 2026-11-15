@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { FormularioMesa } from "../components/FormularioMesa";
 import { RUTA_MESAS } from "../constants/reglas";
-import { useSesion } from "../context/ProveedorSesion";
+import { useSesion } from "../context/useSesion";
 import { actualizarMesa, obtenerMesa } from "../services/mesas";
 import type { Mesa } from "../types/Mesa";
 import type { NuevaMesa } from "../types/NuevaMesa";

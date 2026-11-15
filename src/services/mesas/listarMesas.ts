@@ -1,7 +1,8 @@
 
 import { supabase } from "../../supabaseClient";
 import type { Mesa } from "../../types/Mesa";
-import { convertirFilaAMesa, type FilaMesa } from "./filaMesa";
+import { convertirFilaAMesa } from "./convertirFilaAMesa";
+import type { FilaMesa } from "../../types/FilaMesa";
 import { MENSAJE_CARGA, TABLA_MESAS } from "./constantesMesas";
 import { obtenerNombresDuenios } from "./obtenerNombresDuenios";
 

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 import { RUTA_LOGIN } from "../constants/reglas";
-import { useSesion } from "../context/ProveedorSesion";
+import { useSesion } from "../context/useSesion";
 
 export function RutaProtegida({ children }: { children: ReactNode }) {
   const { usuario } = useSesion();

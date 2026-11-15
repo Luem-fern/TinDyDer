@@ -3,8 +3,10 @@ import { supabase } from "../../supabaseClient";
 import type { Mesa } from "../../types/Mesa";
 import type { NuevaMesa } from "../../types/NuevaMesa";
 import type { Usuario } from "../../types/Usuario";
-import { convertirFilaAMesa, convertirMesaAFila, type FilaMesa } from "./filaMesa";
+import { convertirFilaAMesa } from "./convertirFilaAMesa";
+import type { FilaMesa } from "../../types/FilaMesa";
 import { MENSAJE_CREACION, MENSAJE_SOLO_DM, ROL_DM, TABLA_MESAS } from "./constantesMesas";
+import { convertirMesaAFila } from "./convertirMesaFila";
 
 export async function crearMesa(nuevaMesa: NuevaMesa, duenio: Usuario): Promise<Mesa> {
   if (duenio.rol !== ROL_DM) {

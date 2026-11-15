@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useSesion } from "../context/ProveedorSesion";
+import { useSesion } from "../context/useSesion";
 import { EnlacesRecuperacion } from "../components/EnlacesRecuperacion";
 import { RUTA_MESAS } from "../constants/reglas";
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { MesaCard } from "../components/MesaCard";
-import { useSesion } from "../context/ProveedorSesion";
+import { useSesion } from "../context/useSesion";
 import { convertirseEnDm } from "../services/auth";
 import { borrarMesa, listarMesas } from "../services/mesas";
 import type { Mesa } from "../types/Mesa";
