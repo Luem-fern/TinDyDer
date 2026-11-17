@@ -4,7 +4,9 @@ import { MesaCard } from "../components/MesaCard";
 import { useSesion } from "../context/useSesion";
 import { convertirseEnDm } from "../services/auth";
 import { borrarMesa, listarMesas } from "../services/mesas";
-import type { Mesa } from "../types/Mesa";
+import type { Mesa } from "../tipos/mesa/Mesa";
+import AvatarUsuario from "../perfil/componentes/AvatarUsuario";
+import { BotonAvisos } from "../components/BotonAvisos";
 
 const ROL_DM = "DM";
 const MENSAJE_CONFIRMAR_DM = "Vas a pasar a ser DM y podrás crear mesas. ¿Querés continuar?";
@@ -28,7 +30,7 @@ export function MesasPage() {
   }, [recargarMesas]);
 
   if (!usuario) return null;
-
+  
   const esDM = usuario.rol === ROL_DM;
   const mesasPropias = mesas.filter((mesa) => mesa.idDuenio === usuario.id);
   const mesasDeOtrosDM = mesas.filter((mesa) => mesa.idDuenio !== usuario.id);
@@ -37,7 +39,7 @@ export function MesasPage() {
     const confirmado = window.confirm(`¿Borrar la mesa de ${mesa.tipoJuego}? No se puede deshacer.`);
     if (!confirmado) return;
     try {
-      await borrarMesa(mesa.id, usuario!);
+      await borrarMesa(mesa.id);
       await recargarMesas();
     } catch (errorBorrado) {
       setMensajeError(errorBorrado instanceof Error ? errorBorrado.message : "No se pudo borrar la mesa.");
@@ -56,31 +58,50 @@ export function MesasPage() {
     }
   }
 
-  function renderizarLista(listaMesas: Mesa[], vacio: string) {
-    if (listaMesas.length === 0) {
-      return <p className="vacio">{vacio}</p>;
-    }
-    return listaMesas.map((mesa) => (
+  const renderizarLista = (listaMesas: Mesa[], vacio: string) => {
+  const mesasVisibles = usuario.esAdmin
+    ? listaMesas
+    : listaMesas.filter((mesa) => mesa.idDuenio !== usuario.id);
+
+  if (mesasVisibles.length === 0) {
+    return <p className="vacio">{vacio}</p>;
+  }
+  return mesasVisibles.map((mesa) => {
+    const esDuenio = esDM && mesa.idDuenio === usuario.id;
+    return (
       <MesaCard
         key={mesa.id}
         mesa={mesa}
-        esPropia={esDM && mesa.idDuenio === usuario!.id}
-        onEditar={() => navegar(`/mesas/${mesa.id}/editar`)}
-        onBorrar={() => manejarBorrado(mesa)}
+        esDelDm={esDuenio}
+        puedeEditar={esDuenio}
+        puedeBorrar={esDuenio || usuario.esAdmin}
+        alEditar={() => navegar(`/mesas/${mesa.id}/editar`)}
+        alBorrar={() => manejarBorrado(mesa)}
       />
-    ));
-  }
+    );
+  });
+};
 
   return (
     <section className="pantalla">
       <header className="cabecera">
-        <div>
+        <div className="saludo-usuario">
+          <AvatarUsuario idUsuario={usuario.id} nombre={usuario.nombre} tamanio={48} />
           <p className="saludo">Hola, {usuario.nombre}</p>
-          <h1 className="titulo-principal">Mesas</h1>
         </div>
         <div className="cabecera__acciones">
+          <Link to="/mis-mesas" className="boton boton--secundario">
+            Mis mesas
+          </Link>
+          <BotonAvisos />
           <Link to="/favoritos" className="boton boton--secundario">
             Mis favoritos
+          </Link>
+          <Link to="/libros" className="boton boton--secundario">
+            Libros
+          </Link>
+          <Link to="/perfil" className="boton boton--secundario">
+            Mi perfil
           </Link>
           <button type="button" className="boton boton--ghost" onClick={salir}>
             Salir

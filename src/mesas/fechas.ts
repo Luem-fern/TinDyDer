@@ -1,5 +1,5 @@
 
-import { MILISEGUNDOS_POR_MINUTO, LARGO_FECHA_INPUT } from "../constantes";
+import { LARGO_FECHA_INPUT, MILISEGUNDOS_POR_MINUTO } from "../constants/comunes";
 
 // Convierte la fecha guardada en la base al formato que usa el input datetime-local.
 export function aFormatoInputFecha(fechaIso: string): string {

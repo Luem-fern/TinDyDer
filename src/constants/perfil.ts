@@ -1,0 +1,5 @@
+
+export const LONGITUD_MINIMA_NOMBRE = 2;
+export const LONGITUD_MAXIMA_NOMBRE = 30;
+export const CODIGO_ERROR_DUPLICADO_POSTGRES = "23505";
+export const NOMBRE_BUCKET_AVATARES = "avatares";

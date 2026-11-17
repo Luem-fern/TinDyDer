@@ -1,5 +1,4 @@
-
-import type { Rol } from "./Rol";
+import { Rol } from "../usuario/Rol";
 
 export interface ListaMesasPageProps {
   idUsuario: string;

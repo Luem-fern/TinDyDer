@@ -1,16 +1,11 @@
 
 import { useState, type SyntheticEvent } from "react";
 import { supabase } from "../supabaseClient";
-import type { NuevaPasswordProps } from "../tipos/NuevaPasswordProps";
-import {
-  LONGITUD_MINIMA_PASSWORD,
-  MENSAJE_PASSWORD_CORTA,
-  MENSAJE_CONTRASENA_CAMBIADA,
-  TEXTO_TITULO_NUEVA_CONTRASENA,
-  TEXTO_BOTON_GUARDAR_CONTRASENA,
-  TEXTO_BOTON_GUARDANDO,
-  COLOR_ERROR,
-} from "../constantes";
+import type { NuevaPasswordProps } from "../tipos/usuario/NuevaPasswordProps";
+import {  COLOR_ERROR } from "../constants/comunes";
+import { LONGITUD_MINIMA_PASSWORD, MENSAJE_CONTRASENA_CAMBIADA, MENSAJE_PASSWORD_CORTA, TEXTO_BOTON_GUARDAR_CONTRASENA, TEXTO_TITULO_NUEVA_CONTRASENA } from "../constants/usuario";
+import { TEXTO_BOTON_GUARDANDO } from "../constants/mesa";
+ 
 
 export default function NuevaPasswordPage({ alTerminar }: NuevaPasswordProps) {
   const [nuevaPassword, setNuevaPassword] = useState("");

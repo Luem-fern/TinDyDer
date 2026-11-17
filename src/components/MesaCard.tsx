@@ -1,9 +1,9 @@
-import type { Mesa } from "../types/Mesa";
+
 import { Link } from "react-router-dom";
 import { formatearFechaHora } from "../utils/formatearFechaHora";
-import type { PropsMesaCard } from "../types/PropsMesaCard";
+import type { TarjetaMesaProps } from "../tipos/mesa/TarjetaMesaProps";
 
-export function MesaCard({ mesa, esPropia, onEditar, onBorrar }: PropsMesaCard) {
+export function MesaCard({ mesa, puedeEditar, puedeBorrar, alEditar, alBorrar }: TarjetaMesaProps) {
   const modalidad = mesa.esVirtual ? "Virtual" : "Presencial";
 
   return (
@@ -25,14 +25,18 @@ export function MesaCard({ mesa, esPropia, onEditar, onBorrar }: PropsMesaCard) 
           Ver mesa
         </Link>
 
-        {esPropia && (
+        {(puedeEditar || puedeBorrar) && (
           <div className="tarjeta-mesa__acciones">
-            <button type="button" className="boton boton--secundario" onClick={onEditar}>
-              Editar mesa
-            </button>
-            <button type="button" className="boton boton--peligro" onClick={onBorrar}>
-              Borrar mesa
-            </button>
+            {puedeEditar && (
+              <button type="button" className="boton boton--secundario" onClick={alEditar}>
+                Editar mesa
+              </button>
+            )}
+            {puedeBorrar && (
+              <button type="button" className="boton boton--peligro" onClick={alBorrar}>
+                Borrar mesa
+              </button>
+            )}
           </div>
         )}
       </div>

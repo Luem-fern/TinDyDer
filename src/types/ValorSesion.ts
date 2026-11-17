@@ -1,7 +1,7 @@
 
 import type { CredencialesLogin } from "./CredencialesLogin";
 import type { DatosRegistro } from "./DatosRegistro";
-import type { Usuario } from "./Usuario";
+import type { Usuario } from "../tipos/usuario/Usuario";
 
 export interface ValorSesion {
   usuario: Usuario | null;

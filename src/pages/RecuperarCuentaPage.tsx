@@ -1,22 +1,11 @@
 
 import { useState, type SyntheticEvent } from "react";
 import { supabase } from "../supabaseClient";
-import type { RecuperarCuentaProps } from "../tipos/RecuperarCuentaProps";
-import {
-  FUNCION_RECUPERAR_ID,
-  MENSAJE_FALTA_MAIL,
-  MENSAJE_REVISA_MAIL,
-  MENSAJE_LINK_CONTRASENA,
-  MENSAJE_ERROR_RECUPERAR,
-  TEXTO_TITULO_RECUPERAR_ID,
-  TEXTO_TITULO_RECUPERAR_CONTRASENA,
-  TEXTO_AYUDA_RECUPERAR_ID,
-  TEXTO_AYUDA_RECUPERAR_CONTRASENA,
-  TEXTO_BOTON_ENVIAR,
-  TEXTO_BOTON_ENVIANDO,
-  TEXTO_VOLVER_A_INGRESAR,
-  COLOR_ERROR,
-} from "../constantes";
+import { RecuperarCuentaProps } from "../tipos/usuario/RecuperarCuentaProps";
+import { FUNCION_RECUPERAR_ID, MENSAJE_ERROR_RECUPERAR, MENSAJE_FALTA_MAIL, MENSAJE_LINK_CONTRASENA, MENSAJE_REVISA_MAIL, TEXTO_AYUDA_RECUPERAR_CONTRASENA, TEXTO_AYUDA_RECUPERAR_ID, TEXTO_BOTON_ENVIANDO, TEXTO_TITULO_RECUPERAR_CONTRASENA, TEXTO_TITULO_RECUPERAR_ID, TEXTO_VOLVER_A_INGRESAR } from "../constants/usuario";
+import { TEXTO_BOTON_ENVIAR } from "../constants/chat";
+import { COLOR_ERROR } from "../constants/comunes";
+
 
 export default function RecuperarCuentaPage({ modo, alVolver }: RecuperarCuentaProps) {
   const [emailUsuario, setEmailUsuario] = useState("");

@@ -5,7 +5,7 @@ import { ChatMesa } from "../components/ChatMesa";
 import { useSesion } from "../context/useSesion";
 import { obtenerMesa } from "../services/mesas";
 import { supabase } from "../supabaseClient";
-import type { Mesa } from "../types/Mesa";
+import type { Mesa } from "../tipos/mesa/Mesa";
 
 const TABLA_MESA_JUGADORES = "mesa_jugadores";
 const FUNCION_UNIRSE_MESA = "unirse-mesa";

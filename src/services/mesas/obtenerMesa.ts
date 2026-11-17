@@ -1,6 +1,6 @@
 
 import { supabase } from "../../supabaseClient";
-import type { Mesa } from "../../types/Mesa";
+import type { Mesa } from "../../tipos/mesa/Mesa";
 import { convertirFilaAMesa } from "./convertirFilaAMesa";
 import type { FilaMesa } from "../../types/FilaMesa";
 import { MENSAJE_CARGA, TABLA_MESAS } from "./constantesMesas";

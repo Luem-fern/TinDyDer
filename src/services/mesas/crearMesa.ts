@@ -1,8 +1,8 @@
 
 import { supabase } from "../../supabaseClient";
-import type { Mesa } from "../../types/Mesa";
+import type { Mesa } from "../../tipos/mesa/Mesa";
 import type { NuevaMesa } from "../../types/NuevaMesa";
-import type { Usuario } from "../../types/Usuario";
+import type { Usuario } from "../../tipos/usuario/Usuario";
 import { convertirFilaAMesa } from "./convertirFilaAMesa";
 import type { FilaMesa } from "../../types/FilaMesa";
 import { MENSAJE_CREACION, MENSAJE_SOLO_DM, ROL_DM, TABLA_MESAS } from "./constantesMesas";

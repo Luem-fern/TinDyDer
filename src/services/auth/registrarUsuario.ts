@@ -2,8 +2,8 @@
 import { LARGO_MINIMO_PASSWORD } from "../../constants/reglas";
 import { supabase } from "../../supabaseClient";
 import type { DatosRegistro } from "../../types/DatosRegistro";
-import type { Rol } from "../../types/Rol";
-import type { Usuario } from "../../types/Usuario";
+import type { Rol } from "../../tipos/usuario/Rol";
+import type { Usuario } from "../../tipos/usuario/Usuario";
 import { traducirErrorRegistro } from "./traducirErrorRegistro";
 
 // Todos los usuarios nuevos arrancan como Jugador. El cambio a DM se hace después.
@@ -38,5 +38,6 @@ export async function registrarUsuario(datos: DatosRegistro): Promise<Usuario> {
     nombre: datos.nombre.trim(),
     email: data.user.email ?? "",
     rol: ROL_INICIAL,
+    esAdmin: false, 
   };
 }

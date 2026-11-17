@@ -1,7 +1,7 @@
 
 import { supabase } from "../../supabaseClient";
 import type { CredencialesLogin } from "../../types/CredencialesLogin";
-import type { Usuario } from "../../types/Usuario";
+import type { Usuario } from "../../tipos/usuario/Usuario";
 import { obtenerPerfil } from "./obtenerPerfil";
 
 const MENSAJE_CREDENCIALES = "El email o la contraseña no coinciden.";

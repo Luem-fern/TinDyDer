@@ -1,6 +1,6 @@
 
 import type { FilaMesa } from "../../types/FilaMesa";
-import type { Mesa } from "../../types/Mesa";
+import type { Mesa } from "../../tipos/mesa/Mesa";
 import { MODALIDAD_VIRTUAL, NOMBRE_DM_DESCONOCIDO } from "./constantesMesas";
 
 // Convierte una fila de la base al tipo Mesa de la app.
