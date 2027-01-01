@@ -1,7 +1,7 @@
 import { supabase } from "../../supabaseClient";
 import type { Libro } from "../tipo/Libro";
 import type { NuevoLibro } from "../tipo/NuevoLibro";
-import { NOMBRE_BUCKET_LIBROS, SEGUNDOS_URL_LECTURA, TAMANO_MAXIMO_LIBRO_BYTES, TIPO_MIME_LIBRO, MEGAS_MAXIMAS_LIBRO} from "../../constants/limitesLitro";
+import { MEGAS_MAXIMAS_LIBRO, NOMBRE_BUCKET_LIBROS, SEGUNDOS_URL_LECTURA, TAMANO_MAXIMO_LIBRO_BYTES, TIPO_MIME_LIBRO,} from "../../constants/limitesLitro";
 
 function mapearLibro(fila: any): Libro {
   return {

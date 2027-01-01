@@ -1,6 +1,8 @@
 
 // Mesas: validaciones, textos, fotos, edición, borrado y salida
 
+export const NOMBRE_FUNCION_UNIRSE = 'unirse-mesa'
+
 // Modalidades y cupo
 export const MODALIDAD_VIRTUAL = "Virtual" as const;
 export const MODALIDAD_PRESENCIAL = "Presencial" as const;
