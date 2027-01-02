@@ -1,7 +1,12 @@
 import { supabase } from "../../supabaseClient";
 import type { Libro } from "../tipo/Libro";
 import type { NuevoLibro } from "../tipo/NuevoLibro";
-import { MEGAS_MAXIMAS_LIBRO, NOMBRE_BUCKET_LIBROS, SEGUNDOS_URL_LECTURA, TAMANO_MAXIMO_LIBRO_BYTES, TIPO_MIME_LIBRO,} from "../../constants/limitesLitro";
+import { TAMANO_MAXIMO_LIBRO_BYTES, MEGAS_MAXIMAS_LIBRO, TIPO_MIME_LIBRO } from "../../constants/limitesLitro";
+
+const NOMBRE_FUNCION_LIBROS = "libros-r2";
+const TABLA_LIBROS = "libros";
+const MENSAJE_ERROR_SERVIDOR_LIBRO = "Algo salió mal con el libro. Probá de nuevo.";
+const MENSAJE_ERROR_SUBIDA_LIBRO = "No pudimos subir el PDF. Probá de nuevo.";
 
 function mapearLibro(fila: any): Libro {
   return {
@@ -14,9 +19,20 @@ function mapearLibro(fila: any): Libro {
   };
 }
 
+async function llamarFuncionLibros<T>(cuerpo: Record<string, unknown>): Promise<T> {
+  const { data, error } = await supabase.functions.invoke<T>(NOMBRE_FUNCION_LIBROS, { body: cuerpo });
+  if (error) {
+    console.error("Error al llamar a libros-r2:", error);
+    const contexto = error.context as unknown as { json?: () => Promise<{ error?: string }> } | undefined;
+    const detalle = typeof contexto?.json === "function" ? await contexto.json().catch(() => null) : null;
+    throw new Error(detalle?.error ?? MENSAJE_ERROR_SERVIDOR_LIBRO);
+  }
+  return data as T;
+}
+
 export async function listarLibros(): Promise<Libro[]> {
   const { data, error } = await supabase
-    .from("libros")
+    .from(TABLA_LIBROS)
     .select("*")
     .order("tipo_juego", { ascending: true })
     .order("creado_at", { ascending: false });
@@ -34,57 +50,48 @@ export async function subirLibro(nuevoLibro: NuevoLibro): Promise<Libro> {
     throw new Error(`El PDF supera los ${MEGAS_MAXIMAS_LIBRO} MB.`);
   }
 
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) throw new Error("Tenés que iniciar sesión.");
+  const { libroId, urlSubida } = await llamarFuncionLibros<{ libroId: string; urlSubida: string }>({
+    accion: "subir",
+    tipoJuego,
+    titulo,
+    tipoMime: archivo.type,
+    tamanoBytes: archivo.size,
+  });
 
-  const rutaArchivo = `${user.id}/${crypto.randomUUID()}.pdf`;
+  const respuestaSubida = await fetch(urlSubida, {
+    method: "PUT",
+    body: archivo,
+    headers: { "Content-Type": TIPO_MIME_LIBRO },
+  });
 
-  const { error: errorSubida } = await supabase.storage
-    .from(NOMBRE_BUCKET_LIBROS)
-    .upload(rutaArchivo, archivo, { contentType: TIPO_MIME_LIBRO });
-  if (errorSubida) throw errorSubida;
-
-  const { data, error } = await supabase
-    .from("libros")
-    .insert({ dm_id: user.id, tipo_juego: tipoJuego, titulo, ruta_archivo: rutaArchivo })
-    .select()
-    .single();
-
-  if (error) {
-    // Evita dejar un PDF huérfano si falla el registro
-    await supabase.storage.from(NOMBRE_BUCKET_LIBROS).remove([rutaArchivo]);
-    throw error;
+  if (!respuestaSubida.ok) {
+    // Si la subida falla, borramos la fila para no dejar un libro sin archivo
+    await llamarFuncionLibros({ accion: "borrar", libroId }).catch(() => undefined);
+    throw new Error(MENSAJE_ERROR_SUBIDA_LIBRO);
   }
+
+  const { data, error } = await supabase.from(TABLA_LIBROS).select("*").eq("id", libroId).single();
+  if (error) throw error;
   return mapearLibro(data);
 }
 
-// Admin: cambia la categoría (tipo de juego) de un libro
+export async function obtenerUrlLectura(libro: Libro): Promise<string> {
+  const { url } = await llamarFuncionLibros<{ url: string }>({ accion: "leer", libroId: libro.id });
+  return url;
+}
+
+export async function borrarLibro(libro: Libro): Promise<void> {
+  await llamarFuncionLibros({ accion: "borrar", libroId: libro.id });
+}
+
+// El admin cambia la categoría directo en la base; RLS controla el permiso
 export async function cambiarTipoJuegoLibro(libroId: string, nuevoTipoJuego: string): Promise<Libro> {
   const { data, error } = await supabase
-    .from("libros")
+    .from(TABLA_LIBROS)
     .update({ tipo_juego: nuevoTipoJuego })
     .eq("id", libroId)
     .select()
     .single();
   if (error) throw error;
   return mapearLibro(data);
-}
-
-// Dueño o admin: borra la fila y después el archivo
-export async function borrarLibro(libro: Libro): Promise<void> {
-  const { error } = await supabase.from("libros").delete().eq("id", libro.id);
-  if (error) throw error;
-
-  const { error: errorArchivo } = await supabase.storage
-    .from(NOMBRE_BUCKET_LIBROS)
-    .remove([libro.rutaArchivo]);
-  if (errorArchivo) throw errorArchivo;
-}
-
-export async function obtenerUrlLectura(libro: Libro): Promise<string> {
-  const { data, error } = await supabase.storage
-    .from(NOMBRE_BUCKET_LIBROS)
-    .createSignedUrl(libro.rutaArchivo, SEGUNDOS_URL_LECTURA);
-  if (error) throw error;
-  return data.signedUrl;
 }
